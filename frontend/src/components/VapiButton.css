@@ -1,0 +1,198 @@
+.vapi-button-container {
+  position: fixed;
+  bottom: 40px;
+  right: 40px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  z-index: 9999;
+}
+
+.vapi-label {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.88rem;
+  color: #555;
+  background: white;
+  padding: 6px 12px;
+  border-radius: 20px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  letter-spacing: 0.03em;
+  transition: color 0.3s, opacity 0.3s;
+  pointer-events: none;
+}
+
+.vapi-label.vapi-active {
+  color: #ef4444;
+}
+
+.vapi-orb-btn {
+  width: 70px;
+  height: 70px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #7c6aff, #ff6a9e);
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 8px 24px rgba(124, 106, 255, 0.4);
+  transition: transform 0.2s, box-shadow 0.2s;
+  position: relative;
+}
+
+.vapi-orb-btn:hover {
+  transform: scale(1.05);
+  box-shadow: 0 12px 32px rgba(124, 106, 255, 0.6);
+}
+
+.vapi-orb-btn:active {
+  transform: scale(0.96);
+}
+
+.vapi-orb-btn svg {
+  width: 28px;
+  height: 28px;
+  fill: none;
+  stroke: #fff;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.vapi-orb-btn.vapi-active {
+  background: linear-gradient(135deg, #ef4444, #f87171);
+  box-shadow: 0 8px 24px rgba(239, 68, 68, 0.4);
+  animation: vapiActivePulse 1.5s ease-in-out infinite;
+}
+
+@keyframes vapiActivePulse {
+  0%, 100% {
+    box-shadow: 0 0 20px rgba(239, 68, 68, 0.4), 0 0 40px rgba(239, 68, 68, 0.15);
+  }
+  50% {
+    box-shadow: 0 0 30px rgba(239, 68, 68, 0.7), 0 0 60px rgba(239, 68, 68, 0.25);
+  }
+}
+
+.vapi-chat-window {
+  width: 320px;
+  max-height: 400px;
+  background: white;
+  border-radius: 16px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.15);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  margin-bottom: 20px;
+  border: 1px solid #e5e7eb;
+}
+
+.vapi-chat-header {
+  background: #f8fafc;
+  padding: 12px 16px;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.vapi-chat-header h4 {
+  margin: 0;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.95rem;
+  color: #334155;
+  font-weight: 600;
+}
+
+.vapi-chat-messages {
+  flex: 1;
+  padding: 16px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-height: 200px;
+  max-height: 300px;
+}
+
+.vapi-chat-empty {
+  font-size: 0.85rem;
+  color: #94a3b8;
+  text-align: center;
+  margin: auto;
+  font-family: 'DM Sans', sans-serif;
+}
+
+.vapi-chat-msg {
+  display: flex;
+  flex-direction: column;
+  max-width: 85%;
+}
+
+.vapi-chat-msg p {
+  margin: 0;
+  padding: 10px 14px;
+  border-radius: 14px;
+  font-size: 0.88rem;
+  line-height: 1.4;
+  font-family: 'DM Sans', sans-serif;
+  word-wrap: break-word;
+}
+
+.msg-label {
+  font-size: 0.7rem;
+  color: #64748b;
+  margin-bottom: 4px;
+  font-family: 'DM Sans', sans-serif;
+}
+
+.msg-user {
+  align-self: flex-end;
+  align-items: flex-end;
+}
+
+.msg-user p {
+  background: #3b82f6;
+  color: white;
+  border-bottom-right-radius: 4px;
+}
+
+.msg-agent {
+  align-self: flex-start;
+  align-items: flex-start;
+}
+
+.msg-agent p {
+  background: #f1f5f9;
+  color: #334155;
+  border-bottom-left-radius: 4px;
+}
+
+.partial-msg {
+  opacity: 0.8;
+  animation: pulsePartial 1.5s infinite ease-in-out;
+}
+
+@keyframes pulsePartial {
+  0%, 100% { opacity: 0.6; }
+  50% { opacity: 1; }
+}
+
+.partial-msg p {
+  font-style: italic;
+  position: relative;
+}
+
+.partial-msg p::after {
+  content: '';
+  display: inline-block;
+  width: 4px;
+  height: 4px;
+  background: currentColor;
+  border-radius: 50%;
+  margin-left: 4px;
+  animation: typingDot 1s infinite alternate;
+}
+
+@keyframes typingDot {
+  0% { opacity: 0.2; transform: translateY(0); }
+  100% { opacity: 1; transform: translateY(-2px); }
+}
